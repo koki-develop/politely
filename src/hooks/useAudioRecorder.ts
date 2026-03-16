@@ -57,8 +57,27 @@ export const useAudioRecorder = (): UseAudioRecorderReturn => {
   useEffect(() => {
     warmUpStream();
 
+    const handleDeviceChange = () => {
+      console.log("[AudioRecorder] Device change detected");
+      // 録音中はストリームを切り替えない
+      if (mediaRecorderRef.current?.state === "recording") {
+        console.log(
+          "[AudioRecorder] Currently recording, skipping stream refresh",
+        );
+        return;
+      }
+      releaseStream();
+      warmUpStream();
+    };
+
+    navigator.mediaDevices.addEventListener("devicechange", handleDeviceChange);
+
     // クリーンアップ: コンポーネントアンマウント時にストリームを解放
     return () => {
+      navigator.mediaDevices.removeEventListener(
+        "devicechange",
+        handleDeviceChange,
+      );
       releaseStream();
       console.log("[AudioRecorder] MediaStream released on unmount");
     };

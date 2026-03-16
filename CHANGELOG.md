@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/koki-develop/politely/compare/v0.3.0...v0.3.1) (2026-03-16)
+
+
+### Bug Fixes
+
+* refresh cached MediaStream on audio device change ([145d12d](https://github.com/koki-develop/politely/commit/145d12d64f32710b701da6de47e2d0b297abdcff))
+
 ## [0.3.0](https://github.com/koki-develop/politely/compare/v0.2.3...v0.3.0) (2026-01-28)
 
 
